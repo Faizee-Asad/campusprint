@@ -1,0 +1,7 @@
+# Deny all direct HTTP access to private storage (logs, temp files, customer uploads)
+Require all denied
+
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

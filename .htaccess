@@ -1,0 +1,32 @@
+# =============================================================================
+# Root .htaccess — Shared Hosting Compatibility (Hostinger / Apache)
+# =============================================================================
+# If your hosting document root points to /public, this file is bypassed.
+# If your hosting document root points to the project root (e.g. public_html/),
+# this file blocks sensitive folders/files and forwards all requests to /public.
+# =============================================================================
+
+Options -Indexes -MultiViews
+
+# Block direct HTTP access to dotfiles (.env, .git, .htaccess, etc.)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Block direct access to sensitive file types
+<FilesMatch "\.(sql|md|log|ini|bak|sh|dist)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block internal application folders from direct web access
+    RewriteRule ^(app|config|database|storage|cron)(/|$) - [F,L,NC]
+
+    # Avoid rewriting requests already inside /public
+    RewriteRule ^public(/|$) - [L]
+
+    # Forward all other requests to /public
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

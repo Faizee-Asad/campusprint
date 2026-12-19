@@ -1,0 +1,2 @@
+# Block all HTTP access — cron scripts run via CLI / hPanel Cron only
+Require all denied

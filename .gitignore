@@ -1,0 +1,28 @@
+# Local environment configuration (contains DB credentials & secrets)
+/app/config/config.local.php
+.env
+.env.*
+*.log
+*.bak
+*.sql.gz
+
+# Private uploaded customer documents & runtime logs
+/storage/uploads/*
+!/storage/uploads/.htaccess
+!/storage/uploads/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/sessions/*
+!/storage/sessions/.gitkeep
+
+# Public uploaded assets (e.g., shop UPI QR images)
+/public/uploads/*
+!/public/uploads/.htaccess
+!/public/uploads/.gitkeep
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

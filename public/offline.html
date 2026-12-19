@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline — CampusPrint</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f4f8fa; color: #142838; margin: 0; padding: 2rem; display: grid; place-items: center; min-height: 90vh; }
+        .card { background: #fff; border: 1px solid #d9e4ec; border-radius: 16px; padding: 2rem; max-width: 420px; text-align: center; box-shadow: 0 8px 24px rgba(20,40,56,.06); }
+        h1 { margin: 0 0 .5rem; font-size: 1.5rem; color: #0d6e7a; }
+        p { margin: 0 0 1.25rem; color: #52687a; line-height: 1.5; }
+        button { background: #0d6e7a; color: #fff; border: none; border-radius: 10px; padding: .75rem 1.4rem; font-weight: 600; font-size: .95rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>You’re Offline</h1>
+        <p>Please check your mobile data or Wi-Fi connection and try again to upload documents or track orders.</p>
+        <button type="button" onclick="window.location.reload()">Retry Connection</button>
+    </div>
+</body>
+</html>
