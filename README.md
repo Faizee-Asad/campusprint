@@ -1,25 +1,71 @@
-# CampusPrint — Hostel & Campus Print-on-Demand Platform
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="CampusPrint — Hostel & Campus Print-on-Demand Platform. Upload. Pay. Get your print at the hostel gate." width="100%">
+</p>
 
-> “Upload. Pay. Get your print at the hostel gate.”
+<h1 align="center">CampusPrint</h1>
 
-Built strictly per the PRD: **plain PHP 8.1+ (no framework), MySQL 8 / MariaDB (InnoDB, utf8mb4, PDO prepared statements only), vanilla HTML5/CSS3/ES6 JS, zero Composer, zero Node**. Designed to run directly on shared hosting (**Hostinger, Apache, `.htaccess`, hPanel Cron**).
+<p align="center">
+  <strong>Upload. Pay. Get your print at the hostel gate.</strong><br>
+  A print-on-demand platform for hostels and campuses — students upload documents from their phone,
+  pay by UPI, and collect prints at the gate, while campus print shops run their whole queue online.
+</p>
+
+<p align="center">
+  <img alt="PHP 8.1+" src="https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=for-the-badge&logo=php&logoColor=white">
+  <img alt="MySQL 8" src="https://img.shields.io/badge/MySQL-8-4479A1?style=for-the-badge&logo=mysql&logoColor=white">
+  <img alt="No framework" src="https://img.shields.io/badge/Framework-None%20Needed-ea580c?style=for-the-badge">
+  <img alt="UPI payments" src="https://img.shields.io/badge/Payments-UPI-16a34a?style=for-the-badge">
+  <img alt="PWA" src="https://img.shields.io/badge/PWA-Offline%20Ready-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="#-features">Features</a> ·
+  <a href="#-how-it-works">How It Works</a> ·
+  <a href="#-who-its-for">Who It's For</a> ·
+  <a href="#local-quick-start-xampp--php-built-in-server">Local Setup</a> ·
+  <a href="#hostinger-shared-hosting-deployment-no-ssh--no-node">Deployment</a> ·
+  <a href="#production-security-checklist">Security</a>
+</p>
+
+> **Built for real-world hosting:** plain PHP 8.1+ and MySQL, **zero framework, zero Composer, zero Node** — it runs directly on shared hosting (Hostinger), so a campus print shop can go online without a DevOps team.
 
 ---
 
-## Features Implemented (v1.0 — Milestones 1–12)
+## ✨ Features
 
-- **Foundation (M1):** Front controller, custom regex router, MVC structure, PDO singleton wrapper, CSRF tokens, secure sessions (with auto fallback to `storage/sessions`), validator, DB rate limiter, audit logging.
-- **Auth (M2):** Student mobile OTP login (pluggable `OtpProviderInterface` + `MockOtpProvider` for dev), owner/delivery/admin email + password login, bcrypt hashing, session ID regeneration, CSRF rotation, OTP rate limiting (5/hr/phone, 5-min expiry).
-- **Admin Masters (M3):** Cities, Colleges, Hostels (with girls hostel cut-off time & gate/reception handover rules), and Shops CRUD (inline owner creation + commission/subscription model per shop).
-- **Shop Setup (M4):** Online/offline toggle, shop timings, `page` vs `sheet` slab basis, express surcharge, UPI ID + validated QR image upload, rate card slabs (with starter preset loader), add-on services (binding/lamination/photos/scan), and per-hostel delivery fees & free-delivery threshold.
-- **Order Creation (M5):** Drag-and-drop & mobile upload (20 MB/file, 50 MB/order, `finfo` MIME validation into private `storage/uploads/`), browser-side `pdf.js` page counting & thumbnails, mirrored JS + PHP `PricingEngine` (server is source of truth), girls hostel cut-off enforcement, confidential flag, and atomic `PD-YYYYMMDD-0001` order creation with encrypted + hashed 4-digit delivery OTP.
-- **Customer Order Tracking (M6):** Order history `/orders`, vertical status timeline, live 15s polling, UPI QR display, free cancel before `Accepted`, one-tap `/reorder/{id}`, and customer-initiated file deletion.
-- **Owner Queue (M7):** Card-based mobile-first queue with 10s polling, synthesized Web Audio chime + browser notifications, accept/reject/request-change, price confirmation for DOCX/PPTX, one-tap status progression, WhatsApp/call links.
-- **Delivery & Payment (M8):** 4-digit OTP-verified handover (`POST /api/shop/orders/{id}/deliver`), immediate file deletion for confidential orders, cash/UPI collection ledger, batch delivery runs grouped by hostel + slot, and printable combined route sheet.
-- **Privacy Jobs (M9):** HMAC-SHA256 signed, expiring, user-bound `/file/{token}` streaming, and Hostinger CLI cron script (`cron/maintenance.php`) for 48h auto-delete, temp/OTP/rate-limit cleanup, and 15-min stale-order auto-cancel.
-- **Engagement & Reports (M10):** Post-delivery 1–5 star ratings, complaint tickets, `/support`, in-app `/notifications` with unread badge, **Chart.js** owner reports (`/shop/reports`), and CSV export.
-- **Super Admin Panel (M11):** GMV/orders/complaints dashboard, user ban/unban, complaint resolution, coupon CRUD, shop commission settlements, global settings editor, and audit logs viewer.
-- **Launch & PWA (M12):** Student landing page, `manifest.webmanifest`, SVG icons, static-only privacy-safe `sw.js`, `offline.html`, legal pages (`/terms`, `/privacy`, `/refunds`), and CSP security headers.
+| Area | What you get |
+|---|---|
+| 📱 **Student OTP Login** | Mobile OTP login for students (pluggable provider — MSG91 / Twilio / WhatsApp), email + password for owners, delivery staff & admins |
+| 📄 **Smart Uploads** | Drag-and-drop / mobile upload (20 MB/file, 50 MB/order), browser-side PDF page counting & thumbnails, MIME-validated private storage |
+| 🧮 **Instant Pricing** | Rate-card slabs (page vs sheet basis), colour/B&W, binding, lamination, photos, express surcharge — server-side pricing engine is the source of truth |
+| 💳 **UPI Payments** | Shop UPI ID + QR display, cash/UPI collection ledger, free cancel before the shop accepts |
+| 🖨️ **Shop Queue** | Mobile-first live queue with chime + browser notifications, accept/reject/request-change, WhatsApp/call links |
+| 🚪 **Gate Delivery** | Batch delivery runs by hostel + slot, printable route sheet, **4-digit OTP-verified handover**, girls-hostel cut-off & gate rules built in |
+| 🔐 **Privacy by Design** | Confidential orders deleted right after delivery, all files auto-deleted in 48h, signed expiring file links |
+| 📊 **Reports & Ratings** | Chart.js owner reports, CSV export, post-delivery star ratings, complaint tickets, in-app notifications |
+| 🛡️ **Super Admin** | Cities, colleges, hostels & shops, GMV/orders dashboard, coupons, commission settlements, audit logs |
+| 📲 **PWA Ready** | Installable student app feel with offline page, legal pages (terms/privacy/refunds) and CSP security headers |
+
+## 🔄 How It Works
+
+1. **Student logs in with mobile OTP** and picks their college, hostel and print shop.
+2. **Uploads the document** — pages are counted in the browser, price is quoted instantly (binding, lamination, express — all optional).
+3. **Pays by UPI** (or cash on delivery) and tracks the order live with a status timeline.
+4. **Shop prints from its live queue** — new orders chime in, price changes for DOCX/PPTX are confirmed first.
+5. **Delivery run reaches the hostel gate** — student shares the 4-digit OTP, print is handed over, and the file is auto-deleted for privacy.
+
+## 🎓 Who It's For
+
+- **Students** who need notes, assignments and project reports printed without standing in a shop queue
+- **Campus print shops** that want online orders, a managed queue, delivery runs and a payments ledger
+- **Hostel/campus operators** who want cut-off times, gate handover rules and commission settlements handled in one panel
+
+## 🏗️ Tech Stack
+
+- **Backend:** Plain PHP 8.1+ (no framework, no Composer), custom regex router, MVC, PDO prepared statements only
+- **Database:** MySQL 8 / MariaDB (`InnoDB`, `utf8mb4`)
+- **Frontend:** Vanilla HTML5, CSS3, ES6+ JavaScript, `pdf.js` for page counting, Chart.js for reports
+- **Hosting:** Shared hosting first — Apache `.htaccess`, hPanel Cron, no SSH or Node required
 
 ---
 
@@ -90,3 +136,24 @@ Built strictly per the PRD: **plain PHP 8.1+ (no framework), MySQL 8 / MariaDB (
 | Shop Owner | `/shop`, `/shop/orders`, `/shop/orders/{id}`, `/shop/runs`, `/shop/runs/{id}/sheet`, `/shop/ledger`, `/shop/reports`, `/shop/reports/export`, `/shop/rate-card`, `/shop/services`, `/shop/hostels`, `/shop/settings` |
 | Super Admin | `/admin`, `/admin/orders`, `/admin/users`, `/admin/complaints`, `/admin/shops`, `/admin/hostels`, `/admin/colleges`, `/admin/cities`, `/admin/coupons`, `/admin/settlements`, `/admin/settings`, `/admin/logs` |
 | Files & APIs | `/file/{token}`, `/api/auth/*`, `/api/upload`, `/api/price/quote`, `/api/orders`, `/api/orders/{id}/status|cancel`, `/api/shop/orders/poll`, `/api/shop/orders/{id}/accept|reject|request-change|status|deliver`, `/api/payments/mark-paid` |
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Live demo deployment with a sample campus & shop
+- [ ] Screenshots & product tour in this README
+- [ ] Production OTP provider (MSG91 / Twilio / WhatsApp Cloud API)
+- [ ] Online payment gateway in addition to UPI QR + cash
+
+## 👤 Author
+
+**Asad Faizee** — builder of [UtilzyHub](https://utilzyhub.com/) (free online tools), [Awesome Online Tools](https://awesome-online-tools.com/) (community tools directory) and [Restaurant QR Menu SaaS](https://github.com/Faizee-Asad/qr-menu-saas).
+
+- 🌐 Portfolio: [asadfaizee.is-a.dev](https://asadfaizee.is-a.dev/)
+- 🐙 GitHub: [@Faizee-Asad](https://github.com/Faizee-Asad)
+- 🐦 X / Twitter: [@faizee_asad](https://twitter.com/faizee_asad)
+
+## 📄 License
+
+All rights reserved © Asad Faizee. This is a commercial platform — please contact the author before reusing the code.
