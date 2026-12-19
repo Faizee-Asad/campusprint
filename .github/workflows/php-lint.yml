@@ -1,0 +1,36 @@
+name: PHP Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    name: PHP ${{ matrix.php-version }} syntax check
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ['8.1', '8.2', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+      - name: Lint all PHP files
+        run: |
+          fail=0
+          while IFS= read -r -d '' file; do
+            php -l "$file" > /dev/null || fail=1
+          done < <(find . -path ./vendor -prune -o -name '*.php' -print0)
+          exit $fail
+      - name: Run unit tests (if present)
+        run: |
+          if [ -f tests/run.php ]; then
+            php tests/run.php
+          else
+            echo "No tests/run.php yet — skipping."
+          fi
