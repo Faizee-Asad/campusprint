@@ -85,9 +85,8 @@ $services = [
     ['id' => 3, 'name' => 'Old binding',    'category' => 'binding',    'price_paise' => 4000, 'is_active' => 0],
 ];
 
-// Note: PricingEngine expects color_mode/paper_size keys to be present
-// (its ?? defaults are not applied when the keys are omitted), matching
-// how OrderController always builds items.
+// color_mode/paper_size default to bw/A4 when omitted (regression-tested
+// below); OrderController always sets both keys explicitly.
 function item(array $overrides = []): array
 {
     return array_merge(
@@ -138,6 +137,13 @@ check('unconfirmed pages flagged', $r['ok'] && $r['summary']['price_confirmed'] 
 
 $r = PricingEngine::calculate([], [], $rateCards, $services, [item(['page_count' => 10, 'copies' => 9999])], 'evening');
 check('copies clamped to 500', $r['ok'] && $r['lines'][0]['copies'] === 500);
+
+// Regression: omitted color_mode/paper_size must fall back to bw/A4
+// defaults (previously warned and produced empty mode/size).
+$r = PricingEngine::calculate([], [], $rateCards, $services, [['page_count' => 10]], 'evening');
+check('omitted color_mode/paper_size default to bw/A4', $r['ok'] && $r['summary']['subtotal_paise'] === 2000 && $r['lines'][0]['unit_rate_paise'] === 200);
+$r = PricingEngine::calculate([], [], $rateCards, $services, [['page_count' => 10, 'color_mode' => 'neon', 'paper_size' => 'A5']], 'evening');
+check('invalid color_mode/paper_size fall back to bw/A4', $r['ok'] && $r['summary']['subtotal_paise'] === 2000);
 
 check('empty items rejected', !PricingEngine::calculate([], [], $rateCards, $services, [], 'evening')['ok']);
 check('missing rate card rejected', !PricingEngine::calculate([], [], $rateCards, $services, [item(['page_count' => 5, 'color_mode' => 'color_photo'])], 'evening')['ok']);
