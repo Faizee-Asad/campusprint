@@ -132,12 +132,14 @@ class PricingEngine
             }
 
             $pagesSelected = $rangeRes['count'];
-            $colorMode = in_array($item['color_mode'] ?? 'bw', ['bw', 'color', 'color_photo'], true)
-                ? (string) $item['color_mode']
+            $rawColorMode = (string) ($item['color_mode'] ?? 'bw');
+            $colorMode = in_array($rawColorMode, ['bw', 'color', 'color_photo'], true)
+                ? $rawColorMode
                 : 'bw';
             $side = ($item['side'] ?? 'single') === 'double' ? 'double' : 'single';
-            $paperSize = in_array($item['paper_size'] ?? 'A4', ['A4', 'A3', 'Legal'], true)
-                ? (string) $item['paper_size']
+            $rawPaperSize = (string) ($item['paper_size'] ?? 'A4');
+            $paperSize = in_array($rawPaperSize, ['A4', 'A3', 'Legal'], true)
+                ? $rawPaperSize
                 : 'A4';
             $paperType = ($item['paper_type'] ?? 'normal') === 'bond' ? 'bond' : 'normal';
             $copies = max(1, min(500, (int) ($item['copies'] ?? 1)));
